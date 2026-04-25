@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'mnfengineeringservices@gmail.com';
+    }
+
+    match /mnf_bookings/{bookingId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /mnf_settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /mnf_customers/{customerId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

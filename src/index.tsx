@@ -1,13 +1,13 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+import { setupPWA } from './pwa';
 
 // --- CRITICAL BROWSER SHIMS (MUST BE FIRST) ---
 if (typeof (window as any).process === 'undefined') {
   (window as any).process = { env: {} };
 }
-
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
-import './index.css';
 
 // Global Error Catcher for easier debugging on Vercel
 window.addEventListener('error', (event) => {
@@ -24,6 +24,9 @@ window.addEventListener('error', (event) => {
 });
 
 console.log('[SYSTEM] Initializing App...');
+
+// Register Service Worker for Offline Mode
+setupPWA();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

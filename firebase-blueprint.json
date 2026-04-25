@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "Job reservation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customer_name": { "type": "string" },
+        "phone": { "type": "string" },
+        "booking_date": { "type": "string", "format": "date" },
+        "time_slot": { "type": "string" },
+        "service_type": { "type": "string" },
+        "address": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed"] }
+      },
+      "required": ["customer_name", "phone", "booking_date", "service_type", "status"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "System configuration",
+      "type": "object",
+      "properties": {
+        "setting_key": { "type": "string" },
+        "setting_value": { "type": "string" }
+      },
+      "required": ["setting_key", "setting_value"]
+    }
+  },
+  "firestore": {
+    "mnf_bookings": {
+      "schema": "Booking",
+      "description": "Store all customer bookings"
+    },
+    "mnf_settings": {
+      "schema": "Setting",
+      "description": "Global system settings"
+    }
+  }
+}

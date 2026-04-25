@@ -514,10 +514,17 @@ const App: React.FC = () => {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="bg-red-600 text-white px-4 py-2 flex items-center justify-center gap-3 z-[100] text-xs font-bold uppercase tracking-widest relative"
+              className="bg-red-600 text-white px-4 py-2 flex flex-col items-center justify-center gap-1 z-[100] text-xs font-bold uppercase tracking-widest relative"
             >
-              <RefreshCw size={14} className="animate-spin" />
-              <span>Sistem Luar Talian: Percubaan menyambung semula...</span>
+              <div className="flex items-center gap-3">
+                <RefreshCw size={14} className="animate-spin" />
+                <span>Sistem Luar Talian: Percubaan menyambung semula...</span>
+              </div>
+              {window.location.hostname.includes('vercel.app') && (
+                <p className="text-[10px] font-medium opacity-90 normal-case tracking-normal">
+                  Sila pastikan anda telah menetapkan <code className="bg-black/20 px-1 rounded">VITE_BACKEND_URL</code> ke alamat Cloud Run anda di Tetapan Vercel.
+                </p>
+              )}
               <div className="absolute right-4 hidden md:block opacity-50 text-[10px]">
                 HUBUNGI SERVER GAGAL
               </div>
