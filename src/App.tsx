@@ -505,9 +505,28 @@ const App: React.FC = () => {
         v7_relativeSplatPath: true,
       }}
     >
-      <div className="flex h-screen bg-darker text-slate-100 font-sans overflow-hidden">
+      <div className="flex h-screen bg-darker text-slate-100 font-sans overflow-hidden flex-col">
         
-        {/* --- SIDEBAR --- */}
+        {/* --- OFFLINE BANNER --- */}
+        <AnimatePresence>
+          {!isSocketConnected && (
+            <motion.div 
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="bg-red-600 text-white px-4 py-2 flex items-center justify-center gap-3 z-[100] text-xs font-bold uppercase tracking-widest relative"
+            >
+              <RefreshCw size={14} className="animate-spin" />
+              <span>Sistem Luar Talian: Percubaan menyambung semula...</span>
+              <div className="absolute right-4 hidden md:block opacity-50 text-[10px]">
+                HUBUNGI SERVER GAGAL
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="flex flex-1 overflow-hidden">
+          {/* --- SIDEBAR --- */}
         <div className={`transition-all duration-300 ease-in-out border-r border-slate-800 bg-slate-900 flex flex-col z-50 ${isSidebarOpen ? 'w-64' : 'w-20'} absolute md:relative h-full shadow-2xl`}>
           
           {/* Logo Section */}
@@ -716,8 +735,9 @@ const App: React.FC = () => {
         </div>
 
       </div>
-    </HashRouter>
-  );
+    </div>
+  </HashRouter>
+);
 };
 
 export default App;
